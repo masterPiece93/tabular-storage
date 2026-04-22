@@ -1,0 +1,24 @@
+{
+  "folders": {},
+  "connections": {
+    "postgres-cross-platform": {
+      "provider": "postgresql",
+      "driver": "postgres-jdbc",
+      "name": "PostgreSQL (cross_platform)",
+      "save-password": true,
+      "show-system-objects": true,
+      "read-only": false,
+      "configuration": {
+        "host": "postgres",
+        "port": "5432",
+        "database": "${POSTGRES_DB:-cross_platform}",
+        "url": "jdbc:postgresql://postgres:5432/${POSTGRES_DB:-cross_platform}",
+        "auth-model": "native",
+        "credentials": {
+          "user": "${POSTGRES_USER:-django_user}",
+          "password": "${POSTGRES_PASSWORD}"
+        }
+      }
+    }
+  }
+}

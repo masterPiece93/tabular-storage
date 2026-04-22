@@ -1,0 +1,15 @@
+# Development Dockerfile with hot reload support
+FROM node:18-alpine
+
+WORKDIR /app
+
+COPY package*.json ./
+
+RUN npm install
+
+COPY . .
+
+EXPOSE 3000
+
+# Enable host network to allow connecting to localhost Django
+CMD ["npm", "run", "dev", "--", "--host"]

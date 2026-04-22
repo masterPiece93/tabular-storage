@@ -1,0 +1,30 @@
+# Python 3.11 Compatible Requirements
+# Install with: pip install -r requirements.txt
+
+Django==4.2.8
+djangorestframework==3.14.0
+
+# GCP Libraries (with flexible versioning for compatibility)
+google-cloud-bigquery>=3.11.0,<4.0.0
+google-cloud-storage>=2.10.0,<3.0.0
+google-cloud-tasks>=2.14.0,<3.0.0
+
+# Database
+psycopg2-binary>=2.9.0
+# SQLAlchemy for Cloud SQL Connector
+sqlalchemy>=2.0
+
+# Utilities
+python-dotenv>=1.0.0
+openpyxl>=3.0.0,<4.0.0
+pandas>=2.0.0
+gunicorn>=21.0.0
+Pillow>=10.0.0
+requests>=2.31.0
+django-cors-headers==4.9.0
+
+cloud-sql-python-connector>=1.4.0,<2.0.0
+
+# Optional: python-magic can be OS-specific, uncomment if needed
+#           File type detection (comment out if issues on your platform)
+# python-magic>=0.4.27

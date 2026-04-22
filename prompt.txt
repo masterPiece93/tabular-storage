@@ -1,0 +1,257 @@
+I want to test if gcp supports resource access to cloud storage and bigquery across multiple gcp projects from a web application .
+Please create a minimal python Django application in #sample-app folder , that uses following gcp services : 
+- gcp bigquery ( across multiple projects )
+- cloud storage ( across multiple projects )
+- cloud tasks ( for executing some async background tasks )
+- cloud sql ( for hosting postgres database )
+For local usage , please make some provision for running the project without gcp cloud resources .
+I want to deploy this application in gcp cloud run , so prepare the docker files accordingly .
+Please keep the UI as simple and basic as possible .
+Idea for the application : 
+- lets create a tabular data storage application
+- 3 level heirarchy of data storage
+- project , account and datasource
+- project > account > datasource
+- for a project , there must be a project in gcp 
+- for an account there must be a dataset in bigquery and a bucket in cloud storage
+- for a datasource , there must be a table in dataset of bigquery and the corresponding folder in bucket .
+- As when a file is uploaded by user in datasource, the file is stored in bucket and a background process uploads it's data in bigquery in the respective table of dataset .
+- only datasource will have capability of uploading files .
+- user can upload tabular format files ( e.g csv, .xls, .xlsx files ) 
+- there must be a schema that validates this tabular data . This schmea file must be stored in gcp bucket folder for respective datasource .
+- use shall be allowed to create this schema for a datasource , the files that adhere to this schema format shall only be allowed to get uploaded .
+- corresponding to this schema there shall be a table created in bigquery dataset as well .
+- the data shall be stored in gcp bucket and a backgroud process shall store the data in bigquery table.
+- the UI must show the upload status complete when the data is stored in bucket , and an alternate status for when it's successfully backed up in bigquery
+- please make sure that the bucket names and bigquery dataset and tables names must be kept in a naming convention of gcp such that the resource can be accessed by the application across projects .
+
+For UI
+Please create a react and typescript based UI application for the given application and api's 
+
+Exxtra
+======
+
+you are an expert python developer , please use the prompt #file:prompt.txt for understanding the requirements and create an application in #file:sample-app folder
+
+---
+
+I am following your #file:START_HERE.md file to run the project , in which I have created a #file:requirements.py3-11.txt and venv3-11 , but i am getting the following error : 
+Could not find a version that satisfies the requirement google-cloud-sql-connector (from versions: none) 
+---
+i have followed your #file:START_HERE.md Option1 , but i am getting error . I am using venv3-11
+---
+Please create a react and typescript based UI application at root for the given application in #file:sample-app  and api's  
+---
+i am following the ui/SETUP.md file option 1 for starting react application in local , but facing certain issues
+---
+
+geting this error while running the react app : 
+[plugin:vite:import-analysis] Failed to resolve import "../../lib/api-client" from "src/pages/ProjectsPage.tsx". Does the file exist?
+/home/ubuntu/Documents/office/cross-platform-poc/ui/src/pages/ProjectsPage.tsx:4:40
+19 |  import { useNavigate } from "react-router-dom";
+20 |  import { Button, Card, Input, Alert, Loading } from "../components/ui";
+21 |  import { projectsAPI } from "../../lib/api-client";
+   |                               ^
+22 |  import { useAppStore } from "../../store/appStore";
+23 |  export const ProjectsPage = () => {
+
+---
+
+now when i am running the application on browser , i ma getting below error : 
+Access to XMLHttpRequest at 'http://localhost:8000/api/projects/' from origin 'http://localhost:3000' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
+
+---
+
+i am facing issue in calling the following api :
+POST /api/projects/
+Content-Type: application/json
+
+{
+  "name": "My First Project",
+  "gcp_project_id": "project-5a854662-8b15-4271-91d",
+  "description": "My First Project for Testing"
+}
+
+---
+
+we face the following error what create project api is called : 
+ValueError: Cannot assign "<django.contrib.auth.models.AnonymousUser object at 0x7cc4f0d0b890>": "GCPProject.created_by" must be a "User" instance.
+
+---
+
+in #file:sample-app , please make an arrangement for loading .env file in settings and initialize the values from there and keeping the default values as it is  
+
+---
+
+please modify the #file:init_sample_data.py to fetch gcp_project_id from .env if possible else keep working as it is
+
+---
+
+on the current ui application , there is no measn to see the account inside the project and also there is no means of creating an account inside the project as well
+
+---
+
+on the current ui application , there is no means to upload or view  the file inside the datasource . Also it will be nice if the user can see the current schema of the datasource as well .
+
+---
+
+the /api/process/process_upload/ fails because the csv file that is uploaded is not according to the bigquery table structure .
+But the /api/file-uploads/ api allows the file to be uploaded to gcp bucket .
+Please implement following functionalities in application : 
+1. there should be a validation mechanism at the time of file upload against the schema for that datasource that is stored in database . this validation shall make sure that the file will be able to upload in bigquery in future .
+
+---
+
+as per my last task , i feel that user do mistakes in their csv files by not adding header row in their csv file , please add a disclaimer section appropriately on UI which directs user to include header section in their csv files
+
+---
+
+the back button is fault on page that displays projects and  page that displays all accounts
+
+---
+
+Future 
+======
+
+---
+
+please create a system for allowing user to download a sample csv/.xls/.xlsx file based on current datasource schema with 10-12 dummy records in it with various combinations .
+we can use a free ai model for this purpose of generating random data . pleas suggest and implement accordingly.
+
+---
+
+please update the current application and add a system from UI to retry for the bigquery uploads again .
+also , the there should be 2 seperate tags on a file upload , one indicating the upload status to bigquery and other indicating the upload status to gcp bucket seperately .
+
+---
+
+please add a panel that shows all the data in that datasource in a paginated table .
+- this data must be fetched from bigquery
+- it must be shown to the user that this data is coming from "Analytics Store" , i.e this is your data that is considered for Analytics and not the one stored in bucket
+
+---
+
+i need a enehancement to existing #file:init_sample_data.py . It creates sample initial data in database when application starts first time on local . but I want it to check USE_GCP setting as well , and if it's True , then it must create the corresponding sample dataset tables and bucket respectively in the gcp .
+
+---
+
+DELETE FUNCTIONALITY 
+====================
+
+### Prompt 1
+
+in future , i will be implementing delete functionality but not now . In which user can delete an uploaded file . It's data shall be deleted from gcp bucket and bigquery as well . While the file can be easily deleted from gcp bucket but i see a problem in deleting only particular records of that uploaded files from bigquery .
+Please implement a strategy , in which there shall be some metadata fields associated automatically in the schema while creating a table in bigquery that shall uniquely identify an upload .
+if you have any better approach , you can use that .
+
+I want to implement a new feature of delete functionality . In this functionality user shall be able to delete an account , datasource and a file . This operation shall we atomic . 
+If user is deleting an account , then the gcp biquery and gcp bucket related things shall be deleted on the cloud infrastructure and all the datasource and files withing it shall be deleted from database as well .
+the same pattern shall repeat with datasource and file deletion .
+If you feel that The bigquery deletion shall take place through cloud tasks , then you can use it 
+
+### Prompt 2
+
+You are an expert python developer .
+
+I want to implement a delete functionality across application .
+- delete an uploaded file
+- delete a datasource
+- delete an account
+
+all these delete operations shall refelect in database as well as in cloud infrastructure .
+all these operations shall be atomic .
+
+for example:
+- If user is deleting an account , then the gcp biquery and gcp bucket related things shall be deleted on the cloud infrastructure and all the datasource and files withing it shall be deleted from database as well .
+the same pattern shall repeat with datasource and file deletion .
+- If you feel that The bigquery deletion shall take place through cloud tasks , then you can use it 
+
+Note :
+- If we are deleting a file , then i want that , only the rows corresponding to that particular uplaod ( i.e uploaded csv ) shall be deleted from bigquery table .
+- To implement this , you need to implement a UNIQUE-UPLAOD-IDENTIFICATION feature first 
+
+UNIQUE-UPLAOD-IDENTIFICATION feature:
+- in this feature, there shall be some metadata fields associated in the schema automatically while creating a table in bigquery that shall uniquely identify an upload .
+- with this uniquely identifying metedata fields , it will be easy to implement file delete operation , for identifying which rows belong to with uploaded file .
+
+In past , you had already developed a strategy for similar functionality , it is kept in #
+
+#### Bug Rectification :
+
+1.
+
+There is a flaw in this implementation . When I tried uploading csv files now , i observed that a new table is being craeated in bigquery everytime i upload a csv file in a datascource . This is not what is expected . Also I dont see additional metadata columns that show be present in the table data that uniquely identify an uploaded row .
+I think the approach that i have proposed is not understood correctly . The cloumns that i have asked you to added automatically in a schema , shall be stored along with the data in the bigquery . They just don't need to be shown to the user . and everytime a user upload a csv file , there should not be a new table creation in bigquery . previously it was working correctly
+
+2.
+
+I have created a test datasource with id:11 in account with id:6 .
+I have created a test file #file:test-xyz.csv for testing .
+but it fails .
+Please test upload flow in server .
+
+---
+
+SAMPLE DATA SYNC TO CLOUD FUNCTIONALITY 
+=======================================
+
+- the init_sample_data should upload data in cloud as well ( bigquery & bucket )
+  - if USE_GCP is false , this command must not proceed .
+- implement remove_sample_data managemnet command as well
+  - delete the related bigquery datasets
+  - related buckets
+  - all related entries from database
+
+Data View table
+================
+
+- add a bigquery data viewer for a datasource .
+- it should be a dropdown same as "schema defination" dropdown on datasource page
+- it should be placed just above "schema defination" dropdown and should be hided by default .
+
+RETRY FILE UPLOAD
+=======================================
+
+- user shall be able to retry the file upload if the file is already uploaded to gcp bucket.
+- if there are errors in the file ( schmea errors, compatibility errros etc ) ,these issues shall be displayed to user before proceeding .
+
+FEATURE : EDITOR 
+===========================
+
+Feature requirement 
+-------------------
+
+- there shall be an editor that can open ( csv, xls and xlsx ) files and display records in tabular format
+- the editor shall be capable of being used as either editable ( read & write ) or read-only mode 
+- this editor will be used in three places :
+  1. to view the existing data in bigquery on a specific datascource
+    - in read-only mode
+    - shall be opened on the same datascource page
+    - there shall be an option of opening the editor in a seperate page 
+  2. to view the file selected for upload.
+    - in editable mode
+    - shall be opened on the same datascource page when user selected a file for upload.
+    - there shall be an option of opening the editor in a seperate page 
+    - there shall be additional csv validation button provided in editor that can perform csv validation operation on the data opened in editor , and once the validation is complete , the cloumns shall be marked whereever there is schema violations ( if any )
+  3. to view the existing uploads
+    - in editable mode
+    - shall be opened on the same datascource page on various upload history tiles on UI
+    - there shall be an option of opening the editor in a seperate page as well
+    - if the user wants to edit the data , he can , and there shall be a sync button in the editor that can update the data of that particular upload in bucket and bigquery
+    - there shall be additional csv validation button provided in editor that can perform csv validation operation on the data opened in editor , and once the validation is complete , the cloumns shall be marked whereever there is schema violations ( if any )
+
+Implementation details
+----------------------
+
+UI
+- the editor shall be scrollable both horizontally and vertically
+
+---
+
+please create a new docker compose file .
+The new file must be a blueprint for production readiness  .
+It must include nrgok service same as #file:docker-compose.full.yml .
+It must also include postgres as database . Also include dbvear/cloudbeaver as a container service where i can visualize the data in postgres .
+the postgres data volume mount shall be adjusted accordingly with dbvear/cloudbeaver .
+
+---

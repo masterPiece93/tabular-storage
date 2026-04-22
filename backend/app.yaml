@@ -1,0 +1,12 @@
+runtime: python311
+
+env: standard
+
+entrypoint: gunicorn --bind :$PORT data_storage_app.wsgi:application --workers 2 --timeout 120
+
+env_variables:
+  DEBUG: "False"
+  USE_GCP: "True"
+  USE_CLOUD_SQL: "True"
+
+service_account: data-storage-app@PROJECT_ID.iam.gserviceaccount.com

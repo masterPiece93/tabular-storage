@@ -1,0 +1,52 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: data_storage_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - data-storage-network
+
+  # Django Application
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    environment:
+      DEBUG: "True"
+      DJANGO_SECRET_KEY: dev-secret-key-change-in-production
+      ALLOWED_HOSTS: "localhost,127.0.0.1,web"
+      USE_CLOUD_SQL: "False"
+      USE_GCP: "False"
+      GCP_PROJECT_IDS: "primary-project,secondary-project"
+      GCP_PRIMARY_PROJECT: "primary-project"
+      CLOUD_TASKS_QUEUE: "default"
+      CLOUD_TASKS_LOCATION: "us-central1"
+      TASK_HANDLER_URL: "http://web:8000/api/process/process_upload/"
+      DATABASE_URL: "postgresql://postgres:postgres@postgres:5432/data_storage_db"
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    depends_on:
+      - postgres
+    networks:
+      - data-storage-network
+    command: >
+      sh -c "python manage.py migrate &&
+             python manage.py runserver 0.0.0.0:8000"
+
+volumes:
+  postgres_data:
+
+networks:
+  data-storage-network:
+    driver: bridge
